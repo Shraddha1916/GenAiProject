@@ -1,0 +1,34 @@
+services:
+  private-gpt:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: private-gpt
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    environment:
+      - PORT=8080
+      - HOST=0.0.0.0
+      - PGPT_PROFILES=${PGPT_PROFILES:-mock}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - OPENAI_API_BASE=${OPENAI_API_BASE:-https://api.openai.com/v1}
+      - PGPT_UI_ENABLED=true
+      - PGPT_SWAGGER_ENABLED=true
+      - PGPT_QDRANT_URL=http://qdrant:6333
+    volumes:
+      - ./local_data:/home/worker/app/local_data
+    depends_on:
+      - qdrant
+    restart: unless-stopped
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: private-gpt-qdrant
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - ./local_data/qdrant_db:/qdrant/storage
+    restart: unless-stopped

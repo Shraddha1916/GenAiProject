@@ -1,3 +1,0 @@
-1.Generate QR in cmd
-	CURL QRENCO.DE/Websitename.com
-	Example- CURL QRENCO.DE/YOUTUBE.COM

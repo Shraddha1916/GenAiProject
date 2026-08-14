@@ -1,0 +1,26 @@
+server:
+  env_name: ${APP_ENV:mock}
+
+models:
+  - name: mock
+    type: llm
+    mode: mock
+    context_window: 4096
+    support_reasoning: true
+  - name: mock
+    type: embedding
+    mode: mock
+    context_window: 1024
+
+llm:
+  default_model: mock
+  auto_discover_models: false
+
+embedding:
+  default_model: mock
+  auto_discover_models: false
+
+celery:
+  use_workers: false
+  broker_mode: local
+  backend_mode: local

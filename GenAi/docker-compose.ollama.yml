@@ -1,0 +1,40 @@
+services:
+  private-gpt:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: private-gpt-ollama
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      - HOST=0.0.0.0
+      - PGPT_PROFILES=ollama
+      - OLLAMA_API_BASE=http://ollama:11434/v1
+      - PGPT_UI_ENABLED=true
+      - PGPT_SWAGGER_ENABLED=true
+      - PGPT_QDRANT_URL=http://qdrant:6333
+    volumes:
+      - ./local_data:/home/worker/app/local_data
+    depends_on:
+      - qdrant
+      - ollama
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: private-gpt-ollama-service
+    ports:
+      - "11434:11434"
+    volumes:
+      - ./local_data/ollama:/root/.ollama
+    restart: unless-stopped
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: private-gpt-qdrant-ollama
+    ports:
+      - "6333:6333"
+    volumes:
+      - ./local_data/qdrant_db:/qdrant/storage
+    restart: unless-stopped
